@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieFanatix - Food Reviews Around the World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>FoodieFanatix</h1>
+            <p>Discovering the world's best food, one bite at a time</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Latest Food Adventures</h2>
+        </section>
+
+        <section class="reviews-grid" id="reviews">
+            <article class="review-card">
+                <img src="images/pasta.jpg" alt="Pasta dish">
+                <div class="card-content">
+                    <h3>Amazing Italian in Rome</h3>
+                    <p class="location">Rome, Italy</p>
+                    <p>This little trattoria serves the most authentic carbonara I've ever tasted. The pasta was perfectly al dente...</p>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </article>
+
+            <article class="review-card">
+                <img src="images/sushi.jpg" alt="Sushi platter">
+                <div class="card-content">
+                    <h3>Tokyo's Hidden Gem</h3>
+                    <p class="location">Tokyo, Japan</p>
+                    <p>Tucked away in a narrow alley, this sushi bar offers an unforgettable omakase experience...</p>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </article>
+
+            <article class="review-card">
+                <img src="images/french ting.jpg" alt="French pastry">
+                <div class="card-content">
+                    <h3>Parisian Pastry Paradise</h3>
+                    <p class="location">Paris, France</p>
+                    <p>The croissants here are buttery perfection, and the pain au chocolat melts in your mouth...</p>
+                    <div class="rating">⭐⭐⭐⭐</div>
+                </div>
+            </article>
+
+            <article class="review-card">
+                <img src="images/curry ting.jpg" alt="Curry dish">
+                <div class="card-content">
+                    <h3>Spice Heaven in Mumbai</h3>
+                    <p class="location">Mumbai, India</p>
+                    <p>The complex flavors in this curry are absolutely incredible. Each spice tells its own story...</p>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </article>
+        </section>
+
+        <section class="about-section" id="about">
+            <h2>About Claire</h2>
+            <p>Food enthusiast and world traveler sharing authentic culinary experiences from around the globe. Follow along as I discover hidden gems and must-try dishes in every city I visit!</p>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2025 FoodieFanatix. All rights reserved||Created By Emaad Mentor</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reviewCards = document.querySelectorAll('.review-card');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            reviewCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h3').textContent;
+                    alert(`You clicked on: ${title}`);
+                });
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    
+                    if (href.startsWith('#')) {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.transform = 'translateY(-10px)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
